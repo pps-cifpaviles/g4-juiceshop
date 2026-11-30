@@ -1,0 +1,670 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Juice Shop - Grupo 4",
+    "owner": "Grupo 4",
+    "description": "OWASP Juice Shop 20.3.0: un único contenedor (Node 24 + Express 4 + Angular) con SQLite y MarsDB; vulnerable a propósito, solo en desarrollo.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "Víctor Menéndez Mata"
+      },
+      {
+        "name": "Daniel García Miyares"
+      },
+      {
+        "name": "Diego García González"
+      },
+      {
+        "name": "Guillermo Sobrino Rodríguez"
+      },
+      {
+        "name": "Izan Prendes García"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "En el aula",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 300,
+              "y": 40
+            },
+            "size": {
+              "width": 720,
+              "height": 500
+            },
+            "attrs": {
+              "text": {
+                "text": "Equipo con Docker (solo desarrollo)"
+              },
+              "headerText": {
+                "text": "Equipo con Docker (solo desarrollo)"
+              },
+              "body": {
+                "stroke": "#cc0000",
+                "strokeWidth": 2,
+                "strokeDasharray": "6 4"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "e490ddea-85ec-49d4-bcc1-27a2352ada72",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Equipo con Docker (solo desarrollo)",
+              "description": "Contenedor juiceshop-local publicado como 0.0.0.0:3001→3000",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 100
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Cliente (navegador)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "31ac709e-65d0-4da5-ad55-7d0c3943a6fd",
+            "zIndex": 2,
+            "data": {
+              "name": "Cliente (navegador)",
+              "description": "Cliente de la tienda; el atacante es un cliente más",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false,
+              "type": "tm.Actor"
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 380
+            },
+            "size": {
+              "width": 170,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Administrador de la tienda"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "4739e2f4-4b7b-473c-ba1e-36df08133321",
+            "zIndex": 2,
+            "data": {
+              "name": "Administrador de la tienda",
+              "description": "Accede al panel /#/administration",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false,
+              "type": "tm.Actor"
+            }
+          },
+          {
+            "position": {
+              "x": 380,
+              "y": 230
+            },
+            "size": {
+              "width": 200,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Juice Shop (Node.js + Express + Angular)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "c62bf049-5853-4ab3-98e0-0af65d5511e9",
+            "zIndex": 2,
+            "data": {
+              "name": "Juice Shop (Node.js + Express + Angular)",
+              "description": "Node 24.22.3, Express 4.22.3, imagen sin shell, usuario 65532 (no root); versión 20.3.0",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "888907c4-e7c1-4fdc-9944-3b6f2fd58667",
+                  "title": "Cuenta de administrador con credenciales por defecto",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Un atacante puede entrar en el panel /#/administration como administrador en Juice Shop porque la cuenta admin@juice-sh.op usa la contraseña por defecto admin123, publicada en la guía oficial, lo que provoca el control del panel de administración.",
+                  "mitigation": "Cambiar la contraseña por defecto al desplegar y no exponer /#/administration; en producción real, MFA y política de contraseñas. (Aquí es una vulnerabilidad didáctica.)",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": "Prob. 6,75 (Alto) · Impacto 3,75 (Medio) → Alta"
+                },
+                {
+                  "id": "158c76ec-10f9-4d25-b398-cf79423736b8",
+                  "title": "Configuración de la aplicación pública",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Un visitante anónimo puede leer la configuración de la aplicación (puerto, baseURL, dominio, chatbot) en Juice Shop porque /rest/admin/application-configuration responde sin autenticación, lo que provoca que se conozca la configuración interna para preparar otros ataques.",
+                  "mitigation": "Exigir autenticación y rol admin en las rutas /rest/admin/*, y devolver solo los campos que necesita el frontend.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": "Prob. 6,75 (Alto) · Impacto 1,88 (Bajo) → Media"
+                },
+                {
+                  "id": "b2ba7663-501d-4f3a-b514-725cc692dac2",
+                  "title": "Falsificación de JWT para ser administrador",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Un atacante puede crear un token JWT falso con algoritmo none o firma débil en Juice Shop porque usa jsonwebtoken 0.4.0 y express-jwt 0.1.3, versiones muy antiguas, lo que provoca que obtenga privilegios de administrador.",
+                  "mitigation": "Actualizar jsonwebtoken y express-jwt, fijar el algoritmo permitido (RS256/HS256), rechazar alg none y comprobar el rol en servidor.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": "Prob. 5,25 (Medio) · Impacto 6,12 (Alto) → Alta"
+                },
+                {
+                  "id": "49769c3e-209b-4f6c-a92a-6263090556a9",
+                  "title": "Registro sin identidad y efímero",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Repudiation",
+                  "description": "Un cliente puede ejecutar acciones sensibles (borrar productos, cambiar datos) en Juice Shop sin dejar rastro fiable porque Morgan registra las peticiones sin identificar al usuario y los logs se pierden al borrar el contenedor, lo que provoca que no se pueda atribuir ninguna acción.",
+                  "mitigation": "Registrar el userId autenticado, persistir los logs fuera del contenedor y mantener retención mínima.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": "Prob. 5,50 (Medio) · Impacto 2,38 (Bajo) → Baja"
+                },
+                {
+                  "id": "743a734d-a5bc-44d5-b903-95471081a6d2",
+                  "title": "Instancia accesible desde toda la red del aula",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Elevation of privilege",
+                  "description": "Un alumno de la red del aula puede atacar la instancia de otra pareja en Juice Shop porque el puerto 3001 se publica en 0.0.0.0, lo que provoca que se incumpla la regla de que cada pareja ataca solo la suya y se pueda comprometer a terceros.",
+                  "mitigation": "Publicar con -p 127.0.0.1:3001:3000, firewall en la VM gG-dev y no promover nunca esta imagen a preproducción ni producción.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": "Prob. 5,88 (Medio) · Impacto 2,38 (Bajo) → Baja"
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "No root (uid 65532)",
+              "type": "tm.Process"
+            }
+          },
+          {
+            "position": {
+              "x": 770,
+              "y": 70
+            },
+            "size": {
+              "width": 210,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "SQLite: usuarios, productos, cestas"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "58fee05a-dc50-4182-8ff5-7d7feddc8bf8",
+            "zIndex": 2,
+            "data": {
+              "name": "SQLite: usuarios, productos, cestas",
+              "description": "/juice-shop/data/juiceshop.sqlite, dentro del contenedor, sin volumen",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "57f5fdd8-8a10-49f5-9208-2512014ab209",
+                  "title": "Pérdida de todos los datos al parar el contenedor",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Un atacante puede vaciar o corromper juiceshop.sqlite con una inyección SQL destructiva en SQLite porque el fichero vive dentro del contenedor sin volumen ni copia y el contenedor se ejecuta con --rm, lo que provoca la pérdida total de usuarios y pedidos hasta reiniciar.",
+                  "mitigation": "Consultas parametrizadas, volumen con copias de seguridad si los datos importan y límites de recursos. Como laboratorio, documentar que se reinicia con datos limpios.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": "Prob. 5,50 (Medio) · Impacto 4,25 (Medio) → Media"
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false,
+              "type": "tm.Store"
+            }
+          },
+          {
+            "position": {
+              "x": 770,
+              "y": 250
+            },
+            "size": {
+              "width": 210,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "MarsDB: opiniones y pedidos"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "f706332d-08dd-4661-800e-e816e1721689",
+            "zIndex": 2,
+            "data": {
+              "name": "MarsDB: opiniones y pedidos",
+              "description": "Base NoSQL embebida (marsdb 0.6.11)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "529d74aa-6ed7-4024-923a-b4407a3a5955",
+                  "title": "XSS almacenado en las opiniones",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Un cliente puede guardar HTML o JavaScript malicioso en las opiniones de MarsDB porque la API no sanea correctamente la entrada y depende de sanitize-html 1.4.2, una versión obsoleta, lo que provoca que el código se ejecute en el navegador de quien lea la opinión.",
+                  "mitigation": "Actualizar sanitize-html, codificar la salida, Content-Security-Policy y test de regresión con el payload.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": "Prob. 5,75 (Medio) · Impacto 3,88 (Medio) → Media"
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "type": "tm.Store"
+            }
+          },
+          {
+            "position": {
+              "x": 770,
+              "y": 420
+            },
+            "size": {
+              "width": 210,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Ficheros: /ftp y quejas subidas"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "852c97a3-e46b-46fc-bae3-c7da2b634191",
+            "zIndex": 2,
+            "data": {
+              "name": "Ficheros: /ftp y quejas subidas",
+              "description": "Documentos de /ftp y ficheros de quejas",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "type": "tm.Store"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "id": "530e11d2-942c-40cd-8512-87b1a6a90db9",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "Login, cesta, opiniones y quejas"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "31ac709e-65d0-4da5-ad55-7d0c3943a6fd"
+            },
+            "target": {
+              "cell": "c62bf049-5853-4ab3-98e0-0af65d5511e9"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "zIndex": 10,
+            "visible": true,
+            "data": {
+              "type": "tm.Flow",
+              "name": "Login, cesta, opiniones y quejas",
+              "description": "El navegador usa la web y la API REST",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP (3001→3000)",
+              "threats": [
+                {
+                  "id": "b639ba7b-1777-444c-baca-ee5691615d53",
+                  "title": "Sesión capturable en la red del aula (HTTP)",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Un alumno de la misma red puede capturar el token de sesión en el flujo 1 (navegador → Juice Shop) porque el puerto 3001 sirve HTTP sin TLS, lo que provoca que robe la sesión de otro usuario o del administrador.",
+                  "mitigation": "Poner un proxy con HTTPS delante, HSTS, y cookies Secure/HttpOnly; usar la red del aula aislada.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": "Prob. 5,25 (Medio) · Impacto 3,38 (Medio) → Media"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "id": "d58c26a6-85a2-4c77-be12-01f5cf6b2592",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "Gestión desde el panel de administración"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "4739e2f4-4b7b-473c-ba1e-36df08133321"
+            },
+            "target": {
+              "cell": "c62bf049-5853-4ab3-98e0-0af65d5511e9"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "zIndex": 10,
+            "visible": true,
+            "data": {
+              "type": "tm.Flow",
+              "name": "Gestión desde el panel de administración",
+              "description": "Ruta /#/administration",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP (3001→3000)",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "id": "e98190ec-fbe9-4460-b1a5-075b079fc723",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "Consultas SQL (Sequelize)"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "c62bf049-5853-4ab3-98e0-0af65d5511e9"
+            },
+            "target": {
+              "cell": "58fee05a-dc50-4182-8ff5-7d7feddc8bf8"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "zIndex": 10,
+            "visible": true,
+            "data": {
+              "type": "tm.Flow",
+              "name": "Consultas SQL (Sequelize)",
+              "description": "Usuarios, productos y cestas",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQLite (fichero local)",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "id": "2c48e1e7-aa89-4e40-aeb6-ca419b8f214c",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "Consultas NoSQL"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "c62bf049-5853-4ab3-98e0-0af65d5511e9"
+            },
+            "target": {
+              "cell": "f706332d-08dd-4661-800e-e816e1721689"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "zIndex": 10,
+            "visible": true,
+            "data": {
+              "type": "tm.Flow",
+              "name": "Consultas NoSQL",
+              "description": "Opiniones y pedidos",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "MarsDB (en memoria/fichero)",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "id": "e6142fd0-6587-4fbe-8988-890a5886acab",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "label": {
+                    "text": "Lectura y escritura de ficheros"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "c62bf049-5853-4ab3-98e0-0af65d5511e9"
+            },
+            "target": {
+              "cell": "852c97a3-e46b-46fc-bae3-c7da2b634191"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "zIndex": 10,
+            "visible": true,
+            "data": {
+              "type": "tm.Flow",
+              "name": "Lectura y escritura de ficheros",
+              "description": "/ftp y quejas subidas",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Sistema de ficheros",
+              "threats": []
+            }
+          }
+        ],
+        "description": "DFD de la aplicación en el aula, con fronteras de confianza y amenazas STRIDE."
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 8
+  }
+}
